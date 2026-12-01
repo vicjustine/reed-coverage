@@ -26,14 +26,14 @@ def quote(units: int, region: str, tier: str, approved: bool = False) -> Quote:
 
     raw = units * 500 * percent // 100
     credit = min(raw, 500)
-    capped = raw >= 500
+    capped = raw > 500
 
     fee = 0
     if region == "remote":
         fee = 120
         if units >= 4:
             fee = 0
-    if tier == "grant" and not approved:
+    if tier == "grant" and approved:
         fee = 0
 
     return Quote(credit, fee, capped)
